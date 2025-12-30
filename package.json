@@ -10,22 +10,41 @@
     "index.cds"
   ],
   "devDependencies": {
-    "@cap-js/sqlite": ">=1"
+    "@cap-js/sqlite": ">=1",
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.13.0",
+    "mbt": "^1.2.29",
+    "rimraf": "^5.0.5"
   },
   "dependencies": {
+    "@cap-js/hana": "^2",
     "@sap/cds": ">=7",
+    "@sap/xssec": "^4",
     "express": "^4.17.1"
   },
   "scripts": {
     "start": "cds-serve",
-    "watch": "cds watch"
+    "watch": "cds watch",
+    "watch-project1": "cds watch --open project1/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-bookshop1": "cds watch --open ust.bookshop.bookshop1/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "undeploy": "cf undeploy capire.bookshop --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
   },
   "license": "Apache-2.0",
   "cds": {
     "requires": {
       "[production]": {
-        "auth": "mocked"
+        "auth": "xsuaa",
+        "db": "hana"
       }
     }
-  }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/project1",
+    "app/bookshop1"
+  ]
 }
